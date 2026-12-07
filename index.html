@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)" />
+    <script>
+      try {
+        var savedScheme = localStorage.getItem('color-scheme');
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', savedScheme);
+        }
+      } catch (e) {}
+    </script>
+    <title>Welcome | Nur Afifah — Statistics &amp; Data Analyst</title>
+    <meta
+      name="description"
+      content="Portfolio of Nur Afifah Binti Zulkafli@Zalkafli — Final-year B.Sc. Statistics (Hons.) student at Universiti Putra Malaysia seeking a Data Analyst internship."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nur Afifah — Statistics & Data Analyst Portfolio" />
+    <meta
+      property="og:description"
+      content="Final-year B.Sc. Statistics (Hons.) student at Universiti Putra Malaysia (CGPA 3.45). Statistical modelling in R, Python, SQL, SAS, Power BI, and Tableau."
+    />
+    <meta property="og:url" content="https://nur-afifah-portfolio.vercel.app" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

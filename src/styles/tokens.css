@@ -1,0 +1,112 @@
+/*
+ * Design System Tokens — Nur Afifah Portfolio
+ * Aesthetic: Anthropic-inspired editorial typography with warm ivory paper
+ * and gentle botanical accents (soft sage green & dusty rose).
+ * Theme switching follows Google Chrome modern-web-guidance (dark-mode-toggle).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Reflect <meta name="color-scheme"> override back into CSS cascade */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surfaces */
+  --bg-paper: light-dark(#FAF8F3, #141715);
+  --bg-surface: light-dark(#F2EFE6, #1C201D);
+  --bg-elevated: light-dark(#FFFFFF, #232925);
+  --bg-sage-wash: light-dark(#EBF0EC, #1F2A22);
+  --bg-rose-wash: light-dark(#F5EAE9, #2D2122);
+
+  /* Ink */
+  --ink-primary: light-dark(#1C211E, #F1EEE6);
+  --ink-secondary: light-dark(#49534C, #AEB7B1);
+  --ink-muted: light-dark(#646E67, #859089);
+
+  /* Botanical Accents (WCAG AA contrast verified) */
+  --accent-sage: light-dark(#42624C, #8EB59A);
+  --accent-sage-hover: light-dark(#324D3A, #A6C8B0);
+  --accent-sage-ink: light-dark(#FAF8F3, #111613);
+  --accent-rose: light-dark(#9B595E, #DBA0A4);
+  --accent-rose-pop: light-dark(#CA4D60, #E37E8E);
+  --accent-rose-soft: light-dark(#C99396, #945B5F);
+
+  /* Hairlines & Focus */
+  --border-subtle: light-dark(#E5DFD3, #2B322D);
+  --border-strong: light-dark(#CFC7B7, #3E4842);
+  --focus-ring: light-dark(#3E5E48, #9BC2A7);
+  --backdrop: light-dark(rgba(28, 33, 30, 0.42), rgba(7, 9, 8, 0.68));
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.03125rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.85rem, 1.5rem + 1.4vw, 2.5rem);
+  --text-3xl: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  --text-welcome: clamp(3rem, 2.2rem + 3.6vw, 5.25rem);
+
+  /* Spacing & Layout */
+  --max-width: 1060px;
+  --prose-width: 64ch;
+  --space-xs: 0.5rem;
+  --space-sm: 0.875rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: clamp(3.5rem, 6vw, 6rem);
+
+  /* Radii (restrained editorial softness) */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Motion (Emil Kowalski crisp ease-out + subtle whimsical spring physics) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
+  --dur-slow: 420ms;
+}
+
+/* Theme toggle icon visibility follows effective color-scheme without JS class hacks */
+.theme-action-to-dark {
+  display: inline-flex;
+}
+.theme-action-to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-action-to-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-action-to-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-action-to-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-action-to-light {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-action-to-dark {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-action-to-light {
+  display: none;
+}
